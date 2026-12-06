@@ -12,7 +12,7 @@
 | **Current status** | **Phase 03 (organisation: copy + verify + resume) is COMPLETE** and validated: unit tests, Chrome with OPFS fixtures, and the real engine on a real-data sample. **A full-library in-browser copy has NOT been run by the developer**; the user does that by hand (README → Using Phase 03). |
 | **Next phase** | **Phase 04**: not defined. Wait for the user's spec, and don't start anything unasked. |
 | **Project root** | The folder containing this file (`<project root>`). |
-| **Git** | Pushed to **https://github.com/revanth4033/Google-Photos-Organizer** (remote `origin`, branch `main`). The first commit contains Phases 01–03. Commit and push only when the user asks; for new work, branch off `main` first. |
+| **Git** | **https://github.com/revanth4033/Google-Photos-Organizer** (remote `origin`, branch `main`). The history starts at a single clean root commit (`0b88f90`, Phases 01–03); the repo was recreated on 2026-12-06 (see §10). Commit and push only when the user asks; for new work, branch off `main`. **Never force-push or rewrite history unless the user asks.** |
 | **User's real data** | Kept **outside the repository**, in a local folder. A top-level `*Takeout*` folder is git-ignored as a safety net. Never copy real files into fixtures: sidecars contain private Google Photos URLs, and filenames are personal. Expected real-library totals live in the local assistant memory, never in the repo. |
 | **Target platform** | Google Chrome on macOS (Chrome 158 was used for testing). Node 22.23.1. |
 
@@ -29,6 +29,7 @@
 9. **The destination is never overwritten or cleaned up.** Copy, never move. Use the ` (n)` suffix on collisions. Never delete destination content (the engine only removes an empty placeholder it created in the same attempt).
 10. **The year is the scan's resolved local year** (`ScannedMedia.date.year`, Mac time zone). The user confirmed this as **final**. Never re-derive it from timestamps, Google's folders or mtimes.
 11. **Prioritise safety over speed.** Don't run a full copy of the user's real library automatically during development; validate with fixtures and small samples.
+12. **No personal details in the repo.** Never put the user's real file names, folder names, local paths, location or time-zone hints, or real library figures (counts, sizes) into docs, code comments, tests or commit messages. Use invented examples of the same shape. The GitHub username in the repo URL is fine; the user approved it. Real totals for checking the user's runs live only in local assistant memory.
 
 ---
 
@@ -345,7 +346,7 @@ There is also a persistent memory note: `~/.claude/projects/<project-id>/memory/
 
 The private data was confirmed absent before the first push. Test fixtures are synthetic. Playwright and real-data scripts live only in the session scratchpad, never in the repo.
 
-**What has changed so far (all in the first commit, 2026-12-06):**
+**What has changed so far (all contained in root commit `0b88f90`, 2026-12-06):**
 
 | Phase | Summary |
 |---|---|
@@ -359,4 +360,11 @@ The private data was confirmed absent before the first push. Test fixtures are s
 - Browser e2e (in the scratchpad, not the repo): 31 organise checks and 33 scan checks pass.
 
 **Still for the user to do:** run the real full-library organisation in Chrome (README → Using Phase 03 and the Phase 03 report steps).
+
+**Repository history (2026-12-06):**
+1. First pushed as a single commit. Later commits replaced personal names, paths and library figures with invented examples (rule 12).
+2. The older commits still contained those details, so history was rewritten into one clean root commit and force-pushed.
+3. GitHub still served the old commits by their direct links, so the user deleted and recreated the repository (same URL), and the clean commit `0b88f90` was pushed again.
+4. Verified afterwards: the old commit links return 404, `main` = `0b88f90`, and the local reflog was pruned.
+5. Commits after that one (such as this HANDOFF update) are normal commits on `main`.
 

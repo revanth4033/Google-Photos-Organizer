@@ -1,0 +1,103 @@
+/*
+ * Design tokens — single source of truth for colour, typography, spacing,
+ * radius and elevation. Components consume these through the Tailwind theme
+ * mapping in globals.css (e.g. `bg-surface`, `text-title`, `rounded-lg`).
+ *
+ * Palette: neutral zinc greys, one restrained accent (blue) used for focus,
+ * selection and the occasional highlight. Status colours are reserved for
+ * meaning, never decoration.
+ */
+
+:root {
+  /* ── Colour: surfaces ─────────────────────────────── */
+  --background: #fafafa; /* app canvas */
+  --surface: #ffffff; /* content panels */
+  --surface-sunken: #f4f4f5; /* sidebar, wells, inputs at rest */
+  --foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --subtle-foreground: #a1a1aa;
+
+  /* ── Colour: lines ────────────────────────────────── */
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --input: #e4e4e7;
+  --ring: #2563eb;
+
+  /* ── Colour: interactive ──────────────────────────── */
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --accent: #f4f4f5; /* shadcn: hover background */
+  --accent-foreground: #18181b;
+  --brand: #2563eb; /* the single accent colour */
+  --brand-foreground: #ffffff;
+  --brand-subtle: #eff6ff;
+
+  /* ── Colour: status ───────────────────────────────── */
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: #fef2f2;
+  --warning: #b45309;
+  --warning-subtle: #fffbeb;
+  --success: #15803d;
+  --success-subtle: #f0fdf4;
+
+  /* ── Colour: shadcn compatibility ─────────────────── */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+
+  /* ── Radius ───────────────────────────────────────── */
+  --radius: 0.625rem; /* 10px — base; sm/md/lg/xl derive from it */
+
+  /* ── Layout ───────────────────────────────────────── */
+  --sidebar-width: 15rem;
+  --content-max-width: 60rem;
+
+  /* ── Elevation ────────────────────────────────────── */
+  --shadow-panel: 0 1px 2px rgb(24 24 27 / 0.04), 0 0 0 1px rgb(24 24 27 / 0.02);
+  --shadow-overlay: 0 8px 24px -4px rgb(24 24 27 / 0.12), 0 2px 6px rgb(24 24 27 / 0.06);
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0f0f11;
+  --surface: #18181b;
+  --surface-sunken: #131316;
+  --foreground: #f4f4f5;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --subtle-foreground: #71717a;
+
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --input: #3f3f46;
+  --ring: #3b82f6;
+
+  --primary: #f4f4f5;
+  --primary-foreground: #18181b;
+  --secondary: #27272a;
+  --secondary-foreground: #f4f4f5;
+  --accent: #27272a;
+  --accent-foreground: #f4f4f5;
+  --brand: #3b82f6;
+  --brand-foreground: #ffffff;
+  --brand-subtle: rgb(59 130 246 / 0.12);
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --destructive-subtle: rgb(239 68 68 / 0.12);
+  --warning: #f59e0b;
+  --warning-subtle: rgb(245 158 11 / 0.12);
+  --success: #22c55e;
+  --success-subtle: rgb(34 197 94 / 0.12);
+
+  --shadow-panel: 0 0 0 1px rgb(255 255 255 / 0.02);
+  --shadow-overlay: 0 8px 24px -4px rgb(0 0 0 / 0.5);
+
+  color-scheme: dark;
+}

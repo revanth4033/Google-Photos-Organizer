@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Placeholder app icon: a folder holding a photo. Replace and re-run `npm run generate-pwa-assets`. -->
+  <rect width="512" height="512" rx="112" fill="#18181b"/>
+  <path d="M104 160a28 28 0 0 1 28-28h76a20 20 0 0 1 14.1 5.9L248 164h132a28 28 0 0 1 28 28v164a28 28 0 0 1-28 28H132a28 28 0 0 1-28-28Z" fill="#fafafa"/>
+  <circle cx="322" cy="236" r="24" fill="#2563eb"/>
+  <path d="M148 352l70-86a10 10 0 0 1 15.4-.2L284 326l30-34a10 10 0 0 1 15 0l55 60Z" fill="#18181b"/>
+</svg>
